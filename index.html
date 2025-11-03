@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Brand Beacon International — Scaling brands beyond borders, powered by AI. Strategic GTM, market entry, distributor selection and brand development."/>
+    <title>Brand Beacon International — Growth & Market Entry Consulting</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root{
+            --color-primary: #2B59FF;
+            --color-navy: #0A0E1A;
+            --color-purple: #6D6AFE;
+            --color-white: #FFFFFF;
+            --color-light-gray: #F8F9FB;
+            --color-text-gray: #5A5A5A;
+            --color-border: #E0E0E0;
+            --shadow-sm: 0 2px 4px rgba(10,14,26,0.1);
+            --shadow-md: 0 4px 12px rgba(10,14,26,0.15);
+            --shadow-lg: 0 12px 32px rgba(10,14,26,0.2);
+            --gradient-primary: linear-gradient(90deg, #2B59FF 0%, #6D6AFE 100%);
+            --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text-gray);
+            line-height: 1.6;
+            background-color: var(--color-white);
+        }
+
+        /* Header */
+        header {
+            position: fixed; top: 0; left: 0; right: 0; height: 80px;
+            background-color: var(--color-white);
+            box-shadow: var(--shadow-sm); z-index: 1000;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 48px; transition: all 0.3s ease;
+        }
+        .header-logo {
+            font-size: 20px; font-weight: 700; color: var(--color-primary);
+            text-decoration: none; font-family: var(--font-heading);
+            display:flex; align-items:center; gap:10px;
+        }
+        .header-logo img {
+            height: 40px;
+            width: auto;
+            border-radius: 6px;
+        }
+        
+        .nav-menu { display: flex; gap: 28px; list-style: none; }
+        .nav-menu a { color: var(--color-text-gray); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+        .nav-menu a:hover { color: var(--color-primary); }
+
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .button { padding: 10px 20px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 14px; text-decoration: none; display: inline-block; }
+        .button-primary { background: var(--gradient-primary); color: var(--color-white); }
+        .button-primary:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
+        .button-secondary { background: transparent; color: var(--color-primary); border: 2px solid var(--color-primary); }
+        .button-secondary:hover { background-color: var(--color-light-gray); }
+
+        .mobile-menu-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--color-primary); z-index: 1001; }
+
+        /* Hero */
+        .hero { 
+            margin-top: 80px; 
+            height: 100vh; /* Changed from 92vh to match inline style */
+            background: linear-gradient(135deg, #0F2447 0%, #1a3a52 100%); 
+            position: relative; 
+            overflow: hidden; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            background-image: url('hero.png'); 
+            background-size: cover; 
+            background-position: center;
+        }
+        .hero::before { content:''; position:absolute; inset:0; background: rgba(10,14,26,0.45); z-index:1; }
+        
+        .hero-content { 
+            position: relative; 
+            z-index:2; 
+            text-align:center; 
+            max-width:900px; 
+            color: var(--color-white); 
+            background: rgba(0, 0, 0, 0.5); 
+            padding: 40px; 
+            border-radius: 10px; 
+        }
+        .hero h1 { font-size: 48px; font-weight: 700; margin-bottom: 18px; line-height:1.15; font-family: var(--font-heading); }
+        .hero-highlight { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; 
+            display: block;
+  opacity: 0;
+  animation: loading-text 2s ease-in-out forwards;
+}
+
+.hero-highlight .char:nth-child(1) { animation-delay: 0s; }
+.hero-highlight .char:nth-child(2) { animation-delay: 0.1s; }
+.hero-highlight .char:nth-child(3) { animation-delay: 0.2s; }
+.hero-highlight .char:nth-child(4) { animation-delay: 0.3s; }
+.hero-highlight .char:nth-child(5) { animation-delay: 0.4s; }
+.hero-highlight .char:nth-child(6) { animation-delay: 0.5s; }
+.hero-highlight .char:nth-child(7) { animation-delay: 0.6s; }
+.hero-highlight .char:nth-child(8) { animation-delay: 0.7s; }
+.hero-highlight .char:nth-child(9) { animation-delay: 0.8s; }
+.hero-highlight .char:nth-child(10) { animation-delay: 0.9s; }
+.hero-highlight .char:nth-child(11) { animation-delay: 1s; }
+.hero-highlight .char:nth-child(12) { animation-delay: 1.1s; }
+.hero-highlight .char:nth-child(13) { animation-delay: 1.2s; }
+
+@keyframes loading-text {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  50% {
+    transform: translateY(-60%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+        }
+        .hero p { font-size:18px; margin-bottom: 28px; opacity:0.95; line-height:1.6; }
+        .hero-button-group { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top: 20px; }
+
+        /* Sections */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .about { padding: 80px 0; background-color: var(--color-white); }
+        .about-grid { display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:center; }
+        .about-content h2 { font-size:30px; color:var(--color-navy); margin-bottom:12px; font-family:var(--font-heading); }
+        .about-content p { font-size:15px; color:var(--color-text-gray); margin-bottom:12px; line-height:1.7; }
+
+        .about-visual { 
+            position:relative; 
+            height:360px; 
+            background: var(--gradient-primary); 
+            border-radius:12px; 
+            overflow:hidden; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            color:var(--color-white); 
+            font-weight:600; 
+            font-size:18px;
+            animation: fadeIn 1.2s ease-in-out;
+            background-image: url('growth.png'); 
+            background-size: cover; 
+            background-position: center;
+        }
+        .about-visual-inner {
+            background: none;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: none;
+        }
+
+        .about-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            animation: zoomIn 20s ease-in-out infinite alternate;
+            background-blend-mode: multiply; /* Added for better text visibility */
+            background-color: rgba(0,0,0,0.1); /* Slight darken */
+        }
+
+        @keyframes zoomIn {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .about-visual-text {
+            position: relative;
+            z-index: 2;
+            font-size: 24px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            animation: fadeInScale 1.5s ease-in-out;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF6347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .two-col { display:grid; grid-template-columns: 1fr 1fr; gap:24px; margin-top:18px; }
+        
+        /* --- CARD STYLING UPDATE --- */
+        .card { 
+            padding:18px; 
+            background:var(--color-light-gray); 
+            border-radius:10px; 
+            border:1px solid var(--color-border); 
+            transition: all 1.25s ease-out; /* Added transition */
+        }
+        .card:hover {
+            transform: translateY(-5px); /* Added hover effect */
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-primary);
+        }
+        .card h3 { 
+            font-size:16px; 
+            margin-bottom:8px; 
+            color:var(--color-navy); 
+            font-family:var(--font-heading); 
+        }
+        .card p { 
+            font-size:14px; 
+            color:var(--color-text-gray); 
+            line-height:1.5; 
+        }
+
+        /* Services / What We Do */
+        .projects { padding:80px 0; background-color: var(--color-light-gray); }
+        .section-title { font-size:32px; font-weight:600; color:var(--color-navy); text-align:center; margin-bottom:36px; font-family:var(--font-heading); }
+        .projects-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap:22px; }
+        
+        /* --- CARD STYLING UPDATE --- */
+        .project-card { 
+            background-color: var(--color-white); 
+            border-radius:10px; 
+            box-shadow: var(--shadow-sm); 
+            transition: all 0.25s ease; 
+            overflow:hidden; 
+            position: relative; /* Added for border */
+            border-top: 4px solid transparent; /* Added for hover */
+
+        }
+        .project-card:hover { 
+            transform: translateY(-6px); 
+            box-shadow: var(--shadow-lg); 
+            border-top-color: var(--color-primary); /* Added hover effect */
+        }
+        .project-content { padding:20px; }
+        .project-content h3 { font-size:18px; color:var(--color-navy); margin-bottom:8px; font-family:var(--font-heading); }
+        .project-content p { font-size:14px; color:var(--color-text-gray); line-height:1.6; }
+
+        /* Features / Why Partner */
+        .features { padding:80px 0; background-color: var(--color-white); }
+        .features-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+        
+        /* --- CARD STYLING UPDATE --- */
+        .feature-card { 
+            padding:24px; 
+            background:var(--color-light-gray); 
+            border-radius:10px; 
+            border:1px solid var(--color-border); 
+            transition: all 2.25s ease; 
+        }
+        .feature-card:hover { 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-4px); 
+        }
+        .feature-icon { 
+            width:48px; 
+            height:48px; 
+            background:var(--gradient-primary); 
+            border-radius:8px; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            color:var(--color-white); 
+            font-size:20px; 
+            margin-bottom:14px; 
+            transition: all 2.25s ease-out; /* Added transition */
+        }
+        /* Added hover effect for icon */
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(-5deg);
+            background: var(--color-purple);
+        }
+
+
+        /* Team Cards */
+        .team-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+.team-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px 20px;
+    text-align: center;
+    width: 240px;
+    opacity: 1;
+    transform: none;
+    transition: transform 0.3s ease-in, box-shadow 2.3s ease-in;
+}
+
+/* --- (The rest of your team-card CSS like :hover, img, h3... stays the same) --- */
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- CARD STYLING UPDATE --- */
+        .team-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border: 3px solid var(--color-primary);
+            transition-behavior: allow-discrete;
+transition-behavior: normal;
+        }
+        /* Added hover effect for image border */
+        .team-card:hover img {
+            border-color: var(--color-purple);
+        }
+
+        .team-card h3 {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 8px 0 4px;
+            color: var(--color-navy);
+            font-family: var(--font-heading);
+        }
+        .team-card p {
+            color: var(--color-text-gray);
+            font-size: 14px;
+            margin: 0;
+        }
+        .team-card a {
+            display:inline-block; 
+            margin-top:12px; 
+            color:var(--color-primary); 
+            font-weight:600; 
+            text-decoration:none;
+        }
+        .team-card a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* CTA */
+        .cta-section { padding:70px 0; background: var(--gradient-primary); color:var(--color-white); text-align:center; }
+        .cta-section h2 { font-size:28px; margin-bottom:12px; font-family:var(--font-heading); }
+        .cta-section p { font-size:16px; margin-bottom:18px; opacity:0.95; }
+        .cta-button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .button-cta-light {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            font-weight: 600;
+            padding: 12px 24px;
+        }
+        .button-cta-light:hover {
+            background-color: var(--color-light-gray);
+            transform: scale(1.03);
+            color: var(--color-primary); /* Ensure color remains on hover */
+        }
+
+
+        /* Footer */
+        footer { background-color: var(--color-navy); color: var(--color-white); padding:48px 24px 20px; margin-top:20px; }
+        .footer-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:28px; max-width:1200px; margin:0 auto 24px; }
+        .footer-section { opacity: 0.85; }
+        .footer-section h4 { font-size:16px; font-weight:600; margin-bottom:12px; font-family:var(--font-heading); opacity: 1; color: var(--color-white); }
+        .footer-section a { color: rgba(255,255,255,0.85); text-decoration:none; transition: color 0.2s; }
+        .footer-section a:hover { color: var(--color-white); text-decoration: underline; }
+        .footer-section ul { list-style: none; }
+        .footer-section li { margin-bottom: 8px; }
+        .footer-bottom { text-align:center; padding-top:10px; border-top: 1px solid rgba(255,255,255,0.06); font-size:13px; opacity:0.9; }
+        .footer-bottom a { color: rgba(255,255,255,0.85); }
+
+        /* --- RESPONSIVE UPDATES --- */
+        @media (max-width: 900px) {
+            header { padding: 0 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .two-col { grid-template-columns: 1fr; }
+            .hero h1 { font-size:34px; }
+            
+            /* Hide desktop buttons */
+            .header-buttons { display: none; }
+            
+            /* Show mobile toggle */
+            .mobile-menu-toggle { display: block; }
+            
+            /* Style mobile nav menu */
+            .nav-menu {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 80px; /* Header height */
+                left: 0;
+                right: 0;
+                background-color: var(--color-white);
+                box-shadow: var(--shadow-md);
+                padding: 20px;
+                gap: 20px;
+                z-index: 999;
+                /* Hide off-screen */
+                transform: translateY(-120%);
+                transition: transform 0.4s ease-in-out;
+            }
+            /* Active state for mobile menu */
+            .nav-menu.nav-active {
+                transform: translateY(0);
+            }
+            .nav-menu a {
+                font-size: 18px;
+                font-weight: 600;
+                padding: 10px 0;
+            }
+        }
+        
+        @media (max-width:480px) {
+            .hero { height: 90vh; } /* Adjusted for better mobile view */
+            .hero h1 { font-size:28px; }
+            .hero-content { padding: 20px; }
+            .section-title { font-size:26px; }
+
+            /* Hide logo text on very small screens */
+            .header-logo span {
+                display: none;
+            }
+            .footer-grid {
+                text-align: center; /* Center footer content */
+            }
+            .footer-section ul {
+                padding-left: 0;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: translateY(0);} }
+        .fade-in-up { animation: fadeInUp 1.6s ease-out; }
+
+        /* Accessibility */
+        .button:focus, a:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+    <header>
+    <a href="#" class="header-logo">
+        <img src="logo.jpeg" alt="Brand Beacon Logo">
+        <span>Brand Beacon</span>
+    </a>
+    <nav>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">What We Do</a></li>
+            <li><a href="#why">Why Partner</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="header-buttons">
+        <a class="button button-secondary" href="mailto:hello@brandbeaconintl.com">Contact</a>
+        <a class="button button-primary" href="#contact">Get Started</a>
+    </div>
+    <button class="mobile-menu-toggle" aria-label="Open menu">☰</button>
+</header>
+
+    <section class="hero" id="home">
+    <div class="hero-content container">
+         <h1>Scaling brands beyond borders — <span class="hero-highlight">
+    <span class="char">p</span>
+    <span class="char">o</span>
+    <span class="char">w</span>
+    <span class="char">e</span>
+    <span class="char">r</span>
+    <span class="char">e</span>
+    <span class="char">d</span>
+    <span class="char"> </span>
+    <span class="char">b</span>
+    <span class="char">y</span>
+    <span class="char"> </span>
+    <span class="char">A</span>
+    <span class="char">I</span>
+  </span></h1>
+        <div class="hero-button-group">
+            <a class="button button-primary" href="#services">Explore Our Services →</a>
+            <a class="button button-secondary" href="#contact">Schedule a Consultation</a>
+        </div>
+    </div>
+</section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Our Story</h2>
+                    <p>
+                        Founded in the UAE — the crossroads of global trade and innovation — Brand Beacon International was created to guide promising FMCG and consumer brands as they grow into new markets.
+                    </p>
+                    <p>
+                        Many great products struggle to find the right distribution and positioning across borders. We act like a lighthouse — illuminating the path with strategy, partner selection and hands-on execution so brands can scale with confidence.
+                    </p>
+
+                    <div class="two-col">
+                        <div class="card">
+                            <h3>Mission</h3>
+                            <p>
+                                To be the guiding light that empowers brands to grow confidently — breaking barriers with AI-driven strategies, robust networks, and innovative solutions for sustainable global growth.
+                            </p>
+                        </div>
+                        <div class="card">
+                            <h3>Vision</h3>
+                            <p>
+                                To become the leading growth partner for global brands — recognized for excellence in AI-powered market entry, distribution and brand-building.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-visual">
+                    <div class="about-visual-inner">
+                        <span class="about-visual-text">Brand Beacon — Growth Partner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="services">
+        <div class="container">
+            <h2 class="section-title">What We Do</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Strategic Consulting</h3>
+                        <p>Market research, entry strategies, regulatory assessments, product-market fit studies and tailored expansion roadmaps for new geographies.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Go-To-Market (GTM) Strategy</h3>
+                        <p>Comprehensive GTM planning — launch approach, pricing, promotions, and distribution channel design to ensure cohesive market entry.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Distributor Selection</h3>
+                        <p>Identify and evaluate potential distributors and channel partners to ensure optimal reach, penetration and local fit.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Brand Development</h3>
+                        <p>Positioning, localization and brand growth strategies to connect meaningfully with local consumers and build long-term equity.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>Execution Follow-Up</h3>
+                        <p>Rigorous implementation tracking, performance metrics and course-correction during and after market entry for measurable outcomes.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-content">
+                        <h3>AI-Driven Advisory</h3>
+                        <p>Leverage AI and data-driven insights to make faster, smarter decisions across strategy, sales forecasting and partner selection.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:28px;">
+                <a class="button button-primary" href="#contact">Discuss Your Market Entry →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="why">
+        <div class="container">
+            <h2 class="section-title">Why Partner With Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">★</div>
+                    <h3>Proven FMCG Experience</h3>
+                    <p>Over 22 years of combined experience in FMCG and retail — deep category knowledge to accelerate growth.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Regional Market Knowledge</h3>
+                    <p>Strong understanding of the Middle East market dynamics and proven expertise in international expansion.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Insights</h3>
+                    <p>Data and AI help inform smarter decisions — from partner selection to demand forecasting and pricing strategy.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Robust Networks</h3>
+                    <p>Established relationships across UAE, GCC, MENA, India, SEA, APAC, UK and EU — enabling faster market access.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧩</div>
+                    <h3>Customized Solutions</h3>
+                    <p>Every brand has a unique journey — our services are tailored to match specific growth objectives and constraints.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Long-Term Partnership</h3>
+                    <p>We focus on sustainable scale — not just one-time projects. We commit to execution and performance-driven outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" style="padding-top:40px; padding-bottom:20px;">
+        <div class="container">
+            <div style="max-width:800px; margin:0 auto;">
+                <h2 style="text-align:center; margin-bottom: 12px; font-size: 30px; color: var(--color-navy);">Revenue Model</h2>
+                <p style="margin-bottom:8px; text-align:center;">We build long-term relationships based on performance:</p>
+                <ul style="margin-top:8px; color:var(--color-text-gray); line-height:1.7; max-width:600px; margin-left:auto; margin-right:auto; list-style-position: inside; padding-left: 15px;">
+                    <li><strong>Fixed Retainer Fee</strong> — contractual fee covering time and resources dedicated to the project.</li>
+                    <li><strong>Commission</strong> — ongoing commission on B2B sales aligning our success with yours.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" style="padding-top:40px; padding-bottom:60px; background-color:var(--color-light-gray);">
+        <div class="container">
+            <h2 style="text-align:center; margin-bottom:40px; font-size: 30px; color: var(--color-navy);">Leadership</h2>
+            <div class="team-container">
+                <div class="team-card">
+                    <img src="Mr.Chandrakant Jadhav.jpeg" alt="Mr. Chandrakant Jadhav">
+                    <h3>Mr. Chandrakant Jadhav</h3>
+                    <p><em>Founder & CEO</em></p>
+                    <a href="https://www.linkedin.com/in/chandrakantmba" target="_blank" rel="noopener">LinkedIn →</a>
+                </div>
+
+                <div class="team-card">
+                    <img src="Ms.Suratha_Kumari.jpeg" alt="Ms. Suratha Kumari">
+                    <h3>Ms. Suratha Kumari</h3>
+                    <p><em>Co-Founder & Director</em></p>
+                    <a href="https://www.linkedin.com/in/suratha" target="_blank" rel="noopener">LinkedIn →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2>Ready to scale your brand beyond borders?</h2>
+            <p>Get in touch and discover how Brand Beacon can open new markets with AI-driven precision and hands-on execution.</p>
+            <div class="cta-button-group">
+                <a class="button button-cta-light" href="mailto:hello@brandbeaconintl.com">hello@brandbeaconintl.com</a>
+                <a class="button button-cta-light" href="tel:+971556162790">+971-55-616-2790</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid container">
+            <div class="footer-section">
+                <h4>About Brand Beacon</h4>
+                <p>A growth partner helping consumer brands scale internationally with AI-powered strategies and strong distribution networks.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">What We Do</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">Strategic Consulting</a></li>
+                    <li><a href="#services">GTM Strategy</a></li>
+                    <li><a href="#services">Distributor Selection</a></li>
+                    <li><a href="#services">Brand Development</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@brandbeaconintl.com">hello@brandbeaconintl.com</a></li>
+                    <li><a href="tel:+971556162790">+971-55-616-2790</a></li>
+                    <li style="margin-top:12px;">Brand Beacon International FZ LLC<br>Dubai, United Arab Emirates</li>
+                    <li style="margin-top:12px;"><a href="https://wa.me/message/7UIDRYKJRUJVB1" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.linkedin.com/company/brand-beacon-international" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Brand Beacon International. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e){
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    // Recalculate target to account for fixed header
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        // --- NEW Mobile menu toggle ---
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('nav-active');
+            // Optional: Change hamburger icon to 'X'
+            mobileMenuToggle.textContent = navMenu.classList.contains('nav-active') ? '✕' : '☰';
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('nav-active');
+                mobileMenuToggle.textContent = '☰';
+            });
+        });
+
+        // Intersection observer for fade in
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -80px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .feature-card, .card, .about-visual, .team-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
